@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: ubuntu-gcc-glib
+            os: ubuntu-latest
+            cc: gcc
+            use_glib: 1
+          - name: ubuntu-gcc-noglib
+            os: ubuntu-latest
+            cc: gcc
+            use_glib: 0
+          - name: macos-clang-glib
+            os: macos-latest
+            cc: clang
+            use_glib: 1
+          - name: macos-clang-noglib
+            os: macos-latest
+            cc: clang
+            use_glib: 0
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install GLib (Linux)
+        if: runner.os == 'Linux' && matrix.use_glib == 1
+        run: sudo apt-get update && sudo apt-get install -y libglib2.0-dev pkg-config
+
+      - name: Install GLib (macOS)
+        if: runner.os == 'macOS' && matrix.use_glib == 1
+        run: brew install glib pkg-config
+
+      - name: Build and test
+        run: |
+          make CC=${{ matrix.cc }} USE_GLIB=${{ matrix.use_glib }} all
+          make CC=${{ matrix.cc }} USE_GLIB=${{ matrix.use_glib }} test

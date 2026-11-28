@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tic6x-emu"
+version = "0.1.0"
+description = "Cycle-accurate TMS320C66x / C674x / C64x+ DSP emulator with C-JIT and Python ctypes VM"
+readme = "README.md"
+license = { text = "GPL-3.0-or-later" }
+authors = [{ name = "kojimako" }]
+requires-python = ">=3.9"
+keywords = ["ti", "c6000", "c66x", "c674x", "c64x+", "dsp", "emulator", "jit"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
+    "Programming Language :: C",
+    "Programming Language :: Python :: 3",
+    "Topic :: System :: Emulators",
+]
+
+[tool.setuptools.packages.find]
+where = ["python"]
